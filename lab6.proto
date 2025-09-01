@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+// Service for adding two integers
+service AddService {
+    rpc Add(AddMsg) returns (AddReply) {}
+}
+
+// Service for processing raw images
+service RawImageService {
+    rpc RawImage(RawImageMsg) returns (ImageReply) {}
+}
+
+// Service for calculating the dot product of two float arrays
+service DotProductService {
+    rpc DotProduct(DotProductMsg) returns (DotProductReply) {}
+}
+
+// Service for processing JSON-encoded images
+service JsonImageService {
+    rpc JsonImage(JsonImageMsg) returns (ImageReply) {}
+}
+
+// Message for adding two integers
+message AddMsg {
+    int32 a = 1;
+    int32 b = 2;
+}
+
+// Message for sending raw image data
+message RawImageMsg {
+    bytes img = 1;  // Raw image data
+}
+
+// Message for calculating the dot product
+message DotProductMsg {
+    repeated float a = 1;  // First array of floats
+    repeated float b = 2;  // Second array of floats
+}
+
+// Message for sending JSON-encoded image
+message JsonImageMsg {
+    bytes img = 1;  // JSON-encoded image data as bytes
+}
+
+// Message for replying with the sum of two integers
+message AddReply {
+    int32 sum = 1;
+}
+
+// Message for replying with the dot product
+message DotProductReply {
+    float dotproduct = 1;
+}
+
+// Message for replying with image dimensions
+message ImageReply {
+    int32 width = 1;
+    int32 height = 2;
+}
